@@ -1,150 +1,131 @@
-<div align="center">
-
 # 🐟 Fish
 
-### A tiny fish. A quiet ocean. A story waiting underneath.
+*A tiny fish, a big ocean, and a story you probably weren't expecting.*
 
-*A little interactive fish toy that slowly becomes a chaptered underwater story.*
+Fish is a little Android fish toy. You can drag it around, flick it, and just mess with it for a bit. But there's more going on than it first lets on.
 
-![Version](https://img.shields.io/badge/version-3.2.0-4b9bd8?style=for-the-badge)
-![Platform](https://img.shields.io/badge/platform-Android-3caa68?style=for-the-badge&logo=android&logoColor=white)
-![Written in Rust](https://img.shields.io/badge/written%20in-Rust-ce6b45?style=for-the-badge&logo=rust&logoColor=white)
-![Offline](https://img.shields.io/badge/works-offline-64748b?style=for-the-badge)
+Throw the fish into the edge of the screen and see what happens. The ocean has places to explore, little creatures, notes, and a story that slowly comes together.
 
-</div>
+> Take your time. The fish isn't going anywhere.
 
 ---
 
-## 🌊 About
+## 🌊 What's in it?
 
-**Fish** begins as a small, tactile fish toy. Drag it, flick it, and explore the ocean. As you play, the fish leads you through a quiet story told with self-typing narration, animated paper panels, discoveries, and sound.
-
-There are no accounts, ads, or network features in the app. The Android manifest requests **no permissions**.
-
-## ✨ Features
-
-- **Tactile fish movement** — drag, tap, and flick the fish around the scene.
-- **A story hidden in the ocean** — throw the fish into an edge to begin.
-- **Seven places to discover** — travel sideways through the ocean as the story opens new areas.
-- **Six chapters** — story lines pair with animations and visual effects.
-- **Animated paper panels** — maps and notes unfold as you discover places.
-- **Characterful narration** — lines can appear wavy, shaky, or whispered.
-- **Sound and atmosphere** — a small sound bank with variations and ambient audio.
-- **Mosaic visual filter** — applies across the scene.
-- **Offline by design** — no network permission is declared.
+- 🐠 **A fish you can play with**. Drag it, tap it, flick it around.
+- 🗺️ **Seven places to explore** as you travel through the ocean.
+- 📖 **Six chapters** with narration, little animations, and discoveries.
+- 📝 **Paper panels** that unfold as you find new things.
+- 💬 **A narrator with a little personality**. Some lines wobble, shake, or whisper.
+- 🎧 **Sounds and atmosphere** to make the ocean feel a bit more alive.
+- 🫧 **A mosaic visual effect** across the scene.
+- 📵 **Works offline**. No accounts, ads, or network permission.
 
 ## 🎮 How to play
 
-1. **Drag** the fish to move it.
-2. **Tap or flick** to interact with it.
-3. **Throw it firmly into an edge** to begin the story.
-4. Once in the ocean, **pull or throw the fish sideways** to travel between places.
-5. Explore each location as its map and story panels unfold.
+1. Drag the fish around.
+2. Tap it or give it a flick.
+3. Throw it firmly into one of the screen edges to start the story.
+4. Once you're in the ocean, pull or throw the fish sideways to move between places.
+5. Explore. Things will unfold as you go.
 
-The folded corner in the top-right opens the sound controls.
+The folded corner in the top-right is where you'll find the sound controls.
 
-## 📱 Compatibility
+## 📱 A few details
 
-| Detail | Value |
-| --- | --- |
-| App version | `3.2.0` |
-| Android package | `dev.fishtap.app` |
-| Minimum Android | Android 7.0 (API 24) |
-| Target Android | API 33 |
-| Architectures | `arm64-v8a`, `x86_64` |
-| Rendering | OpenGL ES 2.0 |
-| Android entry point | `NativeActivity` |
-| Network / permissions | No permissions requested |
+- **Version:** 3.2.0
+- **Android package:** `dev.fishtap.app`
+- **Minimum Android:** Android 7.0 (API 24)
+- **Architectures:** `arm64-v8a`, `x86_64`
+- **Graphics:** OpenGL ES 2.0
+- **Permissions:** none requested
 
-Sound output uses AAudio and requires Android 8.0 or newer.
+Sound output uses AAudio, which requires Android 8.0 or newer.
 
 ## 📦 Downloads
 
-Installable builds will be published in the repository's **Releases** section.
+Check the [Releases page](https://github.com/mrorbitman/fish-game/releases) for installable builds.
 
-> Android may show a warning when installing an APK downloaded outside Google Play. Only install builds from a source you trust.
+Android might warn you when installing an APK from outside Google Play. That's a normal warning for sideloaded apps, but only install files from a source you trust.
 
-## 🛠️ Build from source
+## 🛠️ Building it
 
-### Requirements
+The project is written in Rust and uses Android's native tooling.
 
-- Rust toolchain (Rust 1.80 or newer, with Android targets installed)
+You'll need:
+
+- Rust 1.80 or newer, with Android targets installed
 - Android NDK
 - Android SDK build tools (`aapt`, `zipalign`, `apksigner`)
 - Android platform `android.jar`
 - Bash and the usual native build tools
 
-### Run the tests
+Run the game tests:
 
 ```bash
 cargo test --test game
 ```
 
-The off-screen renderer test requires Mesa:
+The renderer test needs Mesa:
 
 ```bash
 FISH_DUMP=/tmp/f cargo test --features host-gl --test render_host
 ```
 
-### Build the Android APK
+Build the APK:
 
 ```bash
 tools/build_apk.sh
 ```
 
-The script writes the APK to `dist/fish.apk`. Set `RUST_BIN`, `NDK_ROOT`, `NDK_SYSROOT`, `NDK_RESDIR`, and `ANDROID_JAR` when your local toolchain differs from the script's defaults.
+The APK will be written to `dist/fish.apk`. If your Android tools are installed somewhere unusual, the build script supports these environment variables: `RUST_BIN`, `NDK_ROOT`, `NDK_SYSROOT`, `NDK_RESDIR`, and `ANDROID_JAR`.
 
-To prepare optional sound assets from unpacked sound packs:
+You can also prepare optional sound assets with:
 
 ```bash
 tools/prepare_assets.py <directory-containing-sound-folders>
 ```
 
-## 🗂️ Project structure
+## 🗂️ Where stuff lives
 
-| Path | What lives there |
+| Folder / file | What's inside |
 | --- | --- |
-| `src/story.rs` | Chapters, dialogue, triggers, and story beats |
-| `src/game.rs` | Game flow, camera, narration, discoveries, input, and saving |
-| `src/core.rs` | Fish physics, swimming cycle, and body deformation |
-| `src/panel.rs` | Panel placement, unfolding, pinning, and dragging |
-| `src/scene.rs` | GLES2 rendering, fish mesh, text, paper, and Mosaic layer |
+| `src/story.rs` | Chapters, dialogue, and story events |
+| `src/game.rs` | Game flow, narration, input, and saving |
+| `src/core.rs` | Fish movement and physics |
+| `src/panel.rs` | Those unfolding paper panels |
+| `src/scene.rs` | Rendering and visual effects |
 | `src/world.rs` | Ocean locations and creatures |
-| `src/audio.rs` | Sound bank, variants, and mixer |
-| `src/aaudio.rs` | Android audio output |
-| `src/orientation.rs` | Android orientation handling |
-| `src/android.rs` | NativeActivity lifecycle and frame loop |
-| `android/assets/` | Creature art, font atlas, and sound effects |
-| `assets_src/` | Original source assets and font license |
-| `tests/` | Game and rendering tests |
-| `tools/` | Build and asset preparation scripts |
+| `src/audio.rs` | Sounds and audio mixing |
+| `src/android.rs` | Android app entry point |
+| `android/assets/` | Creature art, fonts, and sound effects |
+| `assets_src/` | Original assets and font license |
+| `tests/` | Tests |
+| `tools/` | Build and asset scripts |
 
-### Writing story content
+Want to change the story? Start with `src/story.rs`. The `BEATS` data is where most of the dialogue and animation pairings live.
 
-Story content and animation pairings are defined in `src/story.rs`. The `BEATS` data is the main place to look when adding or editing story lines.
+A few dialogue prefixes change how a line appears:
 
-Some lines use a prefix to change their presentation:
+- `~` makes it wavy
+- `!` makes it shake
+- `_` makes it whisper
 
-- `~` — wavy
-- `!` — shaking
-- `_` — whispering
+Some names also have special replies in `src/names.rs`.
 
-Some names have special replies defined in `src/names.rs`.
+## 💛 Credits & licensing
 
-## 📜 Credits & licensing
-
-- **Tiny5** font is included with its license in `assets_src/Tiny5-LICENSE.txt`.
+- The **Tiny5** font and its license are in `assets_src/Tiny5-LICENSE.txt`.
 - The font atlas is rendered from DejaVu Serif.
-- Creature image assets are stored in `android/assets/creatures/`.
-- Sound effects are included under `android/assets/sfx/`.
+- Creature art lives in `android/assets/creatures/`.
+- Sound effects live in `android/assets/sfx/`.
 
-A project-wide license is not included in the supplied source archive. Until one is added by the project owner, do not assume the source code or non-font assets are available for unrestricted reuse. Individual asset licenses and attributions should be checked before redistribution.
+There isn't a project-wide license in the source archive yet, so don't assume the code or other assets are free to reuse or redistribute. Check individual asset licenses before using them elsewhere.
 
 ---
 
 <div align="center">
 
-*Thanks for visiting this little corner of the ocean.*  
-**Take it slow. There's plenty to discover.** 🫧
+**Thanks for stopping by. Give the fish a little flick for us.** 🐟
 
 </div>
